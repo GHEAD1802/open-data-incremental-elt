@@ -1,0 +1,5 @@
+branch_id,branch_name,neighbourhood,weekly_open_hours,wheelchair_accessible,updated_at,operation
+BR-001,Central Library,Downtown,62,yes,2026-12-01T09:00:00Z,upsert
+BR-002,Riverbend Branch,Riverbend,48,yes,2026-12-01T09:00:00Z,upsert
+BR-003,Northgate Branch,Northgate,44,no,2026-12-01T09:00:00Z,upsert
+BR-004,Lakeside Branch,Lakeside,40,yes,2026-12-01T09:00:00Z,upsert

@@ -1,0 +1,5 @@
+branch_id,branch_name,neighbourhood,weekly_open_hours,wheelchair_accessible,updated_at,wifi_available,operation
+BR-002,Riverbend Branch,Riverbend,52,yes,2026-12-15T09:00:00Z,yes,upsert
+BR-003,Northgate Branch,Northgate,44,yes,2026-12-15T09:00:00Z,no,upsert
+BR-004,Lakeside Branch,Lakeside,40,yes,2026-12-15T09:00:00Z,yes,delete
+BR-005,University District Branch,University District,56,yes,2026-12-15T09:00:00Z,yes,upsert
