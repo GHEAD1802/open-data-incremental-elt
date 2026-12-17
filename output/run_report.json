@@ -1,0 +1,86 @@
+{
+  "tasks": [
+    {
+      "task": "extract_open_data",
+      "status": "success",
+      "attempts": 2,
+      "output": {
+        "status": "source_ready"
+      }
+    },
+    {
+      "task": "apply_initial_snapshot",
+      "status": "success",
+      "attempts": 1,
+      "output": {
+        "source": "branches_v1.csv",
+        "status": "applied",
+        "rows_applied": 4,
+        "added_columns": [],
+        "watermark_updated_at": "2026-12-01T09:00:00Z"
+      }
+    },
+    {
+      "task": "apply_cdc_update",
+      "status": "success",
+      "attempts": 1,
+      "output": {
+        "source": "branches_v2_cdc.csv",
+        "status": "applied",
+        "rows_applied": 4,
+        "added_columns": [
+          "wifi_available"
+        ],
+        "watermark_updated_at": "2026-12-15T09:00:00Z"
+      }
+    },
+    {
+      "task": "replay_cdc_update_idempotency_check",
+      "status": "success",
+      "attempts": 1,
+      "output": {
+        "source": "branches_v2_cdc.csv",
+        "status": "skipped_idempotent",
+        "rows_applied": 0
+      }
+    },
+    {
+      "task": "publish_access_mart",
+      "status": "success",
+      "attempts": 1,
+      "output": {
+        "current_branches": 4,
+        "mart": [
+          {
+            "neighbourhood": "Downtown",
+            "branches": 1,
+            "avg_weekly_open_hours": 62.0,
+            "accessible_branches": 1,
+            "wifi_branches": 0
+          },
+          {
+            "neighbourhood": "Northgate",
+            "branches": 1,
+            "avg_weekly_open_hours": 44.0,
+            "accessible_branches": 1,
+            "wifi_branches": 0
+          },
+          {
+            "neighbourhood": "Riverbend",
+            "branches": 1,
+            "avg_weekly_open_hours": 52.0,
+            "accessible_branches": 1,
+            "wifi_branches": 1
+          },
+          {
+            "neighbourhood": "University District",
+            "branches": 1,
+            "avg_weekly_open_hours": 56.0,
+            "accessible_branches": 1,
+            "wifi_branches": 1
+          }
+        ]
+      }
+    }
+  ]
+}
