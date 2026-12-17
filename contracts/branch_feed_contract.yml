@@ -1,0 +1,17 @@
+contract: public_library_branch_feed
+version: 2
+owner: independent-portfolio-project
+grain: one current row per branch_id
+fields:
+  branch_id: {type: string, required: true, primary_key: true}
+  branch_name: {type: string, required: true}
+  neighbourhood: {type: string, required: true}
+  weekly_open_hours: {type: number, required: true, range: [0, 112]}
+  wheelchair_accessible: {type: string, allowed: [yes, no]}
+  wifi_available: {type: string, allowed: [yes, no], added_in_version: 2}
+  updated_at: {type: timestamp, required: true}
+  operation: {type: string, allowed: [upsert, delete]}
+quality_rules:
+  - rerunning the same file hash is a no-op
+  - added nullable columns are accepted and recorded
+  - deletes remove the current-state row
